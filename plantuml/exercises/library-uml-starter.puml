@@ -23,23 +23,60 @@ hide empty members
 abstract class Item {
   - title : String
   - catalogueNumber : String
+  - onLoan: boolean
   + getTitle() : String
   + getCatalogueNumber() : String
 }
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+class Book{
+  +Book(...)
+}
+class DVD{
+  +Car(...)
+}
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+abstract class Borrowable{
+  -loanPeriod: double
+  +borrow(): void
+  +returnItem(): void
+  +getLoanPeriodDays() : int
+}
+abstract class ReferenceItem{}
+
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+class Member{
+-memberNumber: String
+-lateFee: double
++login():void
++placeHold(Item item): void
++borrow(Borrowable item): void
+}
+class Librarian{
++addItem(Item item) : void
++waiveLateFee(Member member) : void
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold{
+}
 
 ' TODO: add the arrows between all of your types.
+Item <|--Borrowable
+Item <|-- ReferenceItem
+Borrowable <|--Book
+Borrowable <|-- DVD
+Hold --> Member : placed by
+Hold --> Item : reserves
+Member ..> Borrowable : borrows
+Librarian ..> Item : adds
+Librarian ..> Member : waives fee
 
 @enduml
